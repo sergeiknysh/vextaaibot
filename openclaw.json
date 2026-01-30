@@ -1,0 +1,74 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.1.29"
+  },
+  "env": {
+    "vars": {
+      "GOOGLE_API_KEY": "${GOOGLE_API_KEY}",
+      "OPENAI_API_KEY": "${OPENAI_API_KEY}",
+      "BRAVE_API_KEY": "${BRAVE_API_KEY}"
+    }
+  },
+  "auth": {
+    "profiles": {
+      "anthropic:default": { "provider": "anthropic", "mode": "api_key" },
+      "google:default": { "provider": "google", "mode": "api_key" },
+      "google:oauth": { "provider": "google", "mode": "oauth" },
+      "openai:default": { "provider": "openai", "mode": "api_key" },
+      "google-gemini-cli:sergei.knysh@gmail.com": { "provider": "google-gemini-cli", "mode": "oauth" }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "google-gemini-cli/gemini-3-pro-preview",
+        "fallbacks": ["anthropic/claude-opus-4-5"]
+      },
+      "workspace": "./workspace",
+      "contextPruning": { "mode": "cache-ttl", "ttl": "1h" },
+      "compaction": { "mode": "safeguard" },
+      "heartbeat": { "every": "30m" },
+      "maxConcurrent": 4
+    }
+  },
+  "tools": {
+    "web": {
+      "search": { "enabled": true, "provider": "brave", "apiKey": "${BRAVE_API_KEY}" }
+    },
+    "media": {
+      "audio": {
+        "enabled": true,
+        "scope": { "default": "allow" },
+        "models": [{ "provider": "openai", "model": "whisper-1", "capabilities": ["audio"] }]
+      }
+    }
+  },
+  "channels": {
+    "telegram": {
+      "enabled": true,
+      "dmPolicy": "allowlist",
+      "botToken": "${TELEGRAM_BOT_TOKEN}",
+      "allowFrom": ["98443665"]
+    }
+  },
+  "gateway": {
+    "port": 18789,
+    "mode": "local",
+    "bind": "loopback",
+    "auth": { "mode": "token", "token": "${GATEWAY_TOKEN}" }
+  },
+  "skills": {
+    "entries": {
+      "openai-image-gen": { "apiKey": "${OPENAI_API_KEY}" },
+      "openai-whisper-api": { "apiKey": "${OPENAI_API_KEY}" },
+      "nano-banana-pro": { "apiKey": "${GOOGLE_API_KEY}" },
+      "coding-agent": { "enabled": true }
+    }
+  },
+  "plugins": {
+    "entries": {
+      "telegram": { "enabled": true },
+      "google-gemini-cli-auth": { "enabled": true }
+    }
+  }
+}
